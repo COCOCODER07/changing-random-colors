@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title>Change Random Colors</title>
+    </head>
+    <body>
+        <h1><marquee>Changing Random Colors</marquee></h1>
+        <script>
+            function getRandomHexColor() {
+                    return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+                }
+        document.body.style.backgroundColor = getRandomHexColor();
+        function getRandomRgbColor() {
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+               const myElement = document.getElementById('myElement');
+                myElement.style.color = getRandomRgbColor();
+        function getRandomHslColor() {
+                const h = Math.floor(Math.random() * 360); // Hue (0-359)
+                const s = Math.floor(Math.random() * 100); // Saturation (0-100)
+                const l = Math.floor(Math.random() * 100); // Lightness (0-100)
+                return `hsl(${h}, ${s}%, ${l}%)`;
+            }
+      document.querySelector('div').style.backgroundColor = getRandomHslColor();
+        const targetElement = document.getElementById('target');
+
+            setInterval(() => {
+                targetElement.style.backgroundColor = getRandomHexColor(); // Or getRandomRgbColor() or getRandomHslColor()
+            }, 1000); // Change color every 1 second
+        
+        </script>
+    </body>
+</html>
